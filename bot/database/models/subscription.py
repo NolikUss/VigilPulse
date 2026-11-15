@@ -9,11 +9,10 @@ from ..base import Base
 
 
 class BillingPeriod(Enum):
-    WEEK = "week"
-    MONTH = "month"
-    YEAR = "year"
-    CUSTOM = "custom"
-
+    DAY = "День"
+    WEEK = "Неделя"
+    MONTH = "Месяц"
+    YEAR = "Год"
 
 class Subscription(Base):
     __tablename__ = "subscriptions"

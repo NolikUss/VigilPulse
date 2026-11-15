@@ -13,12 +13,12 @@ LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 def setup_logging(level: int = logging.INFO) -> None:
 
-
+    """
+    """
     root_logger = logging.getLogger()
 
-    # Не даём добавить обработчики повторно
     if root_logger.handlers:
-        return
+        return 
 
     root_logger.setLevel(level)
 

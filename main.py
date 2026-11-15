@@ -3,21 +3,27 @@ import os
 
 from aiogram import Bot, Dispatcher
 from dotenv import load_dotenv
+
+
+# Logging
 from bot.services.logger import setup_logging
-from bot.middlewares.auth import AuthMiddleware
 
-
-# Events
+# Routes
 from bot import router as main_router
 
+# Middlewares
+from bot.middlewares.auth import AuthMiddleware
 
+# Database
 
+from bot.database.init_db import init_db
 
 
 async def main() -> None:
     load_dotenv()
     dp = Dispatcher()
     setup_logging()
+    await init_db()
 
 
     dp.include_router(main_router)
